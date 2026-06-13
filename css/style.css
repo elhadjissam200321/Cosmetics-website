@@ -327,9 +327,15 @@ input, textarea, select {
 .header__logo {
   display: flex;
   align-items: center;
-  gap: 10px;
 }
 
+.header__logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+/* Legacy text logo (kept for fallback) */
 .header__logo-text {
   font-family: var(--font-heading);
   font-size: 24px;
@@ -1461,6 +1467,11 @@ input, textarea, select {
   gap: 48px;
   padding-bottom: 56px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer__brand .header__logo-img {
+  height: 40px;
+  width: auto;
 }
 
 .footer__brand .header__logo-text {

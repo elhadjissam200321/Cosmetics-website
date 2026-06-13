@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 52" role="img" aria-label="Zinée Cosmetics">
+  <defs>
+    <style>
+      .l-ring   { fill: none; stroke: #c9a96e; stroke-width: 0.9; }
+      .l-petal  { fill: #c9a96e; }
+      .l-dot    { fill: #c9a96e; }
+      .l-tick   { stroke: #c9a96e; stroke-width: 0.6; fill: none; opacity: 0.5; }
+      .l-name   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 600; fill: #1a1a1a; letter-spacing: 2.5px; }
+      .l-sub    { font-family: 'Jost', sans-serif; font-size: 8px; font-weight: 400; fill: #7a7a7a; letter-spacing: 5px; }
+    </style>
+  </defs>
+
+  <!-- Outer decorative ring -->
+  <circle cx="26" cy="26" r="21" class="l-ring"/>
+
+  <!-- 4 botanical petals -->
+  <!-- top petal -->
+  <path d="M26,7 C29.5,14 29.5,19 26,26 C22.5,19 22.5,14 26,7Z" class="l-petal" opacity="0.9"/>
+  <!-- bottom petal -->
+  <path d="M26,45 C22.5,38 22.5,33 26,26 C29.5,33 29.5,38 26,45Z" class="l-petal" opacity="0.9"/>
+  <!-- left petal -->
+  <path d="M7,26 C14,22.5 19,22.5 26,26 C19,29.5 14,29.5 7,26Z" class="l-petal" opacity="0.9"/>
+  <!-- right petal -->
+  <path d="M45,26 C38,29.5 33,29.5 26,26 C33,22.5 38,22.5 45,26Z" class="l-petal" opacity="0.9"/>
+
+  <!-- Diagonal corner ticks -->
+  <line x1="11.5" y1="11.5" x2="15.2" y2="15.2" class="l-tick"/>
+  <line x1="40.5" y1="11.5" x2="36.8" y2="15.2" class="l-tick"/>
+  <line x1="11.5" y1="40.5" x2="15.2" y2="36.8" class="l-tick"/>
+  <line x1="40.5" y1="40.5" x2="36.8" y2="36.8" class="l-tick"/>
+
+  <!-- Center dot -->
+  <circle cx="26" cy="26" r="2.4" class="l-dot"/>
+
+  <!-- Brand name -->
+  <text x="60" y="31" class="l-name">ZINÉE</text>
+  <text x="62" y="45" class="l-sub">COSMETICS</text>
+</svg>
