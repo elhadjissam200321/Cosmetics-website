@@ -19,7 +19,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#f5ede6', '#e8c4a0', '#c9a96e'],
-    tags: ['brightening', 'anti-aging', 'vitamin-c']
+    tags: ['brightening', 'anti-aging', 'vitamin-c'],
+    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 2,
@@ -37,7 +38,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#c4d8e8', '#a0c0d4', '#7baac0'],
-    tags: ['hydrating', 'moisturizing', 'all-skin']
+    tags: ['hydrating', 'moisturizing', 'all-skin'],
+    image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 3,
@@ -55,7 +57,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#d4c4e8', '#b8a8d4', '#9b8bbf'],
-    tags: ['anti-aging', 'night-care', 'repair']
+    tags: ['anti-aging', 'night-care', 'repair'],
+    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 4,
@@ -73,7 +76,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#f5f5e8', '#e8e8c4', '#dcdca0'],
-    tags: ['cleansing', 'gentle', 'sensitive']
+    tags: ['cleansing', 'gentle', 'sensitive'],
+    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80'
   },
   // MAKEUP
   {
@@ -92,7 +96,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#c25c5c', '#e8a4a4', '#8b2020', '#d4a0a0', '#6b0000'],
-    tags: ['lips', 'matte', 'long-lasting']
+    tags: ['lips', 'matte', 'long-lasting'],
+    image: 'https://images.unsplash.com/photo-1583241475880-083f84372725?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 6,
@@ -110,7 +115,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#c9a96e', '#e8c870', '#d4b85c', '#f0d888'],
-    tags: ['highlighter', 'glow', 'face']
+    tags: ['highlighter', 'glow', 'face'],
+    image: 'https://images.unsplash.com/photo-1631730486544-38e814af9ea8?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 7,
@@ -128,7 +134,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#f5dcc8', '#e8c4a0', '#d4a87c', '#c09060', '#a87848'],
-    tags: ['foundation', 'coverage', 'skin']
+    tags: ['foundation', 'coverage', 'skin'],
+    image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 8,
@@ -146,7 +153,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#1a1a1a', '#4a3030', '#303048'],
-    tags: ['mascara', 'lashes', 'eyes']
+    tags: ['mascara', 'lashes', 'eyes'],
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80'
   },
   // FRAGRANCE
   {
@@ -165,7 +173,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#e8b4c8', '#d4a0b4', '#c08ca0'],
-    tags: ['floral', 'romantic', 'long-lasting']
+    tags: ['floral', 'romantic', 'long-lasting'],
+    image: 'https://images.unsplash.com/photo-1541643600914-78b084683702?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 10,
@@ -183,7 +192,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#4a3820', '#6a5030', '#8a7040'],
-    tags: ['amber', 'woody', 'evening']
+    tags: ['amber', 'woody', 'evening'],
+    image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 11,
@@ -201,7 +211,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#f5f0e8', '#e8e0d4', '#dcd4c8'],
-    tags: ['floral', 'white-flowers', 'elegant']
+    tags: ['floral', 'white-flowers', 'elegant'],
+    image: 'https://images.unsplash.com/photo-1592945403407-9caf930bd0ea?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 12,
@@ -219,7 +230,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#5a3820', '#7a5030', '#9a6840'],
-    tags: ['woody', 'oud', 'luxury']
+    tags: ['woody', 'oud', 'luxury'],
+    image: 'https://images.unsplash.com/photo-1428327237616-bb4c44dd23ed?auto=format&fit=crop&w=800&q=80'
   },
   // BODY CARE
   {
@@ -238,7 +250,8 @@ const PRODUCTS = [
     isBestseller: true,
     link: 'product.html',
     colors: ['#c4e8c8', '#a8d4ac', '#8cc090'],
-    tags: ['body-oil', 'moisturizing', 'argan']
+    tags: ['body-oil', 'moisturizing', 'argan'],
+    image: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 14,
@@ -256,7 +269,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#e8dcc4', '#d4c8a8', '#c0b48c'],
-    tags: ['body-cream', 'shea-butter', 'rich']
+    tags: ['body-cream', 'shea-butter', 'rich'],
+    image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 15,
@@ -274,7 +288,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#e8c4d4', '#d4a8bc', '#c08ca4'],
-    tags: ['scrub', 'exfoliating', 'rose']
+    tags: ['scrub', 'exfoliating', 'rose'],
+    image: 'https://images.unsplash.com/photo-1614252235316-8bef9110a6bf?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 16,
@@ -292,7 +307,8 @@ const PRODUCTS = [
     isBestseller: false,
     link: 'product.html',
     colors: ['#d4c4e8', '#c0b0d4', '#ac9cc0'],
-    tags: ['bath', 'lavender', 'relaxing']
+    tags: ['bath', 'lavender', 'relaxing'],
+    image: 'https://images.unsplash.com/photo-1595475884562-b9e91bc98b0d?auto=format&fit=crop&w=800&q=80'
   }
 ];
 
@@ -319,11 +335,11 @@ function createProductCard(product) {
 
   return `
     <div class="product-card" data-id="${product.id}">
-      <div class="product-card__img-wrap">
-        <div class="product-card__img product-card__img--main" style="background:${product.bgGradient};display:flex;align-items:center;justify-content:center;font-size:72px">${product.emoji}</div>
-        <div class="product-card__img--alt" style="background:${product.bgGradient};display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
-          <div style="font-size:52px;opacity:0.7">${product.emoji}</div>
-          <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:rgba(0,0,0,0.5);text-transform:uppercase">${product.category}</div>
+      <div class="product-card__img-wrap hover-zoom">
+        <img class="product-card__img product-card__img--main" src="${product.image}" alt="${product.name}" loading="lazy" />
+        <div class="product-card__img--alt">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+          <div class="product-card__img-label">${product.category}</div>
         </div>
         <div class="product-card__badges">${badgeHtml}</div>
         <div class="product-card__actions">
@@ -573,16 +589,27 @@ document.addEventListener('DOMContentLoaded', renderHomeGrids);
     _qvColorIndex = 0;
 
     /* Gallery */
-    var bg = product.bgGradient;
-    document.getElementById('qvImgMain').style.cssText =
-      'background:' + bg + ';display:flex;align-items:center;justify-content:center;font-size:120px;min-height:320px;';
-    document.getElementById('qvImgMain').textContent = product.emoji;
+    var imgEl = document.getElementById('qvImgMain');
+    imgEl.innerHTML = '<img src="' + product.image + '" alt="' + product.name + '" style="width:100%;height:100%;object-fit:cover;display:block;" />';
+    imgEl.style.cssText = 'min-height:320px;';
 
-    /* Thumbs */
+    /* Thumbs — show 3 angle crops of the same image */
     var thumbsEl = document.getElementById('qvThumbs');
-    thumbsEl.innerHTML = ['🌟', '✨', '💫'].map(function (v, i) {
-      return '<div class="quick-view__thumb ' + (i === 0 ? 'active' : '') + '" style="background:' + bg + '">' + product.emoji + '</div>';
+    var crops = ['&w=300&h=300&fit=crop&crop=top', '&w=300&h=300&fit=crop&crop=center', '&w=300&h=300&fit=crop&crop=bottom'];
+    var baseImg = product.image.split('?')[0];
+    thumbsEl.innerHTML = crops.map(function (c, i) {
+      return '<div class="quick-view__thumb ' + (i === 0 ? 'active' : '') + '" data-src="' + baseImg + '?auto=format' + c + '">'
+        + '<img src="' + baseImg + '?auto=format' + c + '" alt="View ' + (i+1) + '" style="width:100%;height:100%;object-fit:cover" /></div>';
     }).join('');
+
+    /* Thumb click → swap main image */
+    thumbsEl.querySelectorAll('.quick-view__thumb').forEach(function (th) {
+      th.addEventListener('click', function () {
+        thumbsEl.querySelectorAll('.quick-view__thumb').forEach(function (t) { t.classList.remove('active'); });
+        th.classList.add('active');
+        imgEl.querySelector('img').src = th.dataset.src;
+      });
+    });
 
     /* Badge */
     var badgeEl = document.getElementById('qvBadge');
@@ -631,8 +658,6 @@ document.addEventListener('DOMContentLoaded', renderHomeGrids);
           colorsEl.querySelectorAll('.quick-view__color').forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
           _qvColorIndex = parseInt(btn.dataset.idx, 10);
-          var newBg = 'background:' + product.colors[_qvColorIndex];
-          document.getElementById('qvImgMain').style.background = product.colors[_qvColorIndex];
         });
       });
     } else {
