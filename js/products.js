@@ -330,9 +330,9 @@ function createProductCard(product) {
           <button class="product-card__action wishlist-btn" aria-label="Add to wishlist" onclick="toggleWishlist(this, ${product.id})">
             <i class="far fa-heart"></i>
           </button>
-          <a class="product-card__action" href="${product.link}" aria-label="Quick view" title="View Product">
+          <button class="product-card__action" aria-label="Quick view" title="Quick View" onclick="openQuickView(${product.id})">
             <i class="far fa-eye"></i>
-          </a>
+          </button>
           <button class="product-card__action" aria-label="Compare" title="Compare">
             <i class="fas fa-shuffle"></i>
           </button>
@@ -427,3 +427,247 @@ function renderHomeGrids() {
 }
 
 document.addEventListener('DOMContentLoaded', renderHomeGrids);
+
+/* ========================================
+   QUICK VIEW MODAL
+   ======================================== */
+(function () {
+  'use strict';
+
+  var _qvQty = 1;
+  var _qvProduct = null;
+  var _qvColorIndex = 0;
+
+  /* Product descriptions (short) */
+  var DESCRIPTIONS = {
+    Skincare: 'A luxurious formula crafted with pure botanicals to nourish, hydrate and restore your skin\'s natural radiance.',
+    Makeup: 'Effortless, long-lasting color with a skin-loving formula enriched with vitamins and plant extracts.',
+    Fragrance: 'An exquisite scent journey — a delicate balance of florals, woods, and warm musks that lasts all day.',
+    Body: 'Rich, indulgent care for your body — deeply moisturising and infused with natural oils for silky-smooth skin.',
+    Hair: 'Salon-quality treatment that strengthens, smooths and adds brilliant shine to every hair type.'
+  };
+
+  /* Inject modal HTML once into the page */
+  function buildModal() {
+    if (document.getElementById('quickViewOverlay')) return;
+    var el = document.createElement('div');
+    el.innerHTML = `
+<div class="quick-view-overlay" id="quickViewOverlay" role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="quick-view" id="quickViewModal">
+    <button class="quick-view__close" id="qvClose" aria-label="Close">&times;</button>
+    <div class="quick-view__grid">
+
+      <!-- Gallery -->
+      <div class="quick-view__gallery" id="qvGallery">
+        <div class="quick-view__img-main" id="qvImgMain"></div>
+        <div class="quick-view__img-thumbs" id="qvThumbs"></div>
+        <div class="quick-view__badge" id="qvBadge"></div>
+      </div>
+
+      <!-- Info -->
+      <div class="quick-view__info">
+        <div class="quick-view__category" id="qvCategory"></div>
+        <h2 class="quick-view__title" id="qvTitle"></h2>
+
+        <div class="quick-view__rating" id="qvRating"></div>
+
+        <div class="quick-view__price" id="qvPrice"></div>
+
+        <p class="quick-view__desc" id="qvDesc"></p>
+
+        <div id="qvColorsWrap" style="display:none">
+          <span class="quick-view__label">Shade</span>
+          <div class="quick-view__colors" id="qvColors"></div>
+        </div>
+
+        <div class="quick-view__qty-row">
+          <div>
+            <span class="quick-view__label">Quantity</span>
+            <div class="quick-view__qty">
+              <button class="quick-view__qty-btn" id="qvQtyMinus" aria-label="Decrease">−</button>
+              <span class="quick-view__qty-num" id="qvQtyNum">1</span>
+              <button class="quick-view__qty-btn" id="qvQtyPlus" aria-label="Increase">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-view__actions">
+          <button class="btn btn--primary btn--full" id="qvAddCart">
+            <i class="fas fa-bag-shopping"></i> Add to Cart
+          </button>
+          <a class="btn btn--outline btn--full" id="qvViewFull" href="product.html">
+            View Full Details →
+          </a>
+        </div>
+
+        <div class="quick-view__meta">
+          <div class="quick-view__meta-item"><i class="fas fa-truck-fast"></i> Free shipping over $50</div>
+          <div class="quick-view__meta-item"><i class="fas fa-rotate-left"></i> 30-day returns</div>
+          <div class="quick-view__meta-item"><i class="fas fa-leaf"></i> Vegan &amp; cruelty-free</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>`;
+    document.body.appendChild(el.firstElementChild);
+    bindModalEvents();
+  }
+
+  function bindModalEvents() {
+    var overlay = document.getElementById('quickViewOverlay');
+    var closeBtn = document.getElementById('qvClose');
+    var minusBtn = document.getElementById('qvQtyMinus');
+    var plusBtn  = document.getElementById('qvQtyPlus');
+    var addBtn   = document.getElementById('qvAddCart');
+
+    closeBtn.addEventListener('click', closeQuickView);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeQuickView();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeQuickView();
+    });
+
+    minusBtn.addEventListener('click', function () {
+      if (_qvQty > 1) { _qvQty--; updateQtyDisplay(); }
+    });
+    plusBtn.addEventListener('click', function () {
+      if (_qvQty < 10) { _qvQty++; updateQtyDisplay(); }
+    });
+
+    addBtn.addEventListener('click', function () {
+      if (!_qvProduct) return;
+      for (var i = 0; i < _qvQty; i++) {
+        if (typeof addToCart === 'function') {
+          addToCart({
+            id: _qvProduct.id,
+            name: _qvProduct.name,
+            price: _qvProduct.price,
+            emoji: _qvProduct.emoji,
+            category: _qvProduct.category
+          });
+        }
+      }
+      closeQuickView();
+    });
+  }
+
+  function updateQtyDisplay() {
+    var el = document.getElementById('qvQtyNum');
+    if (el) el.textContent = _qvQty;
+  }
+
+  /* Public — called by product cards */
+  window.openQuickView = function (productId) {
+    var product = (typeof PRODUCTS !== 'undefined')
+      ? PRODUCTS.find(function (p) { return p.id === productId; })
+      : null;
+    if (!product) return;
+
+    buildModal();
+
+    _qvProduct = product;
+    _qvQty = 1;
+    _qvColorIndex = 0;
+
+    /* Gallery */
+    var bg = product.bgGradient;
+    document.getElementById('qvImgMain').style.cssText =
+      'background:' + bg + ';display:flex;align-items:center;justify-content:center;font-size:120px;min-height:320px;';
+    document.getElementById('qvImgMain').textContent = product.emoji;
+
+    /* Thumbs */
+    var thumbsEl = document.getElementById('qvThumbs');
+    thumbsEl.innerHTML = ['🌟', '✨', '💫'].map(function (v, i) {
+      return '<div class="quick-view__thumb ' + (i === 0 ? 'active' : '') + '" style="background:' + bg + '">' + product.emoji + '</div>';
+    }).join('');
+
+    /* Badge */
+    var badgeEl = document.getElementById('qvBadge');
+    if (product.badge) {
+      badgeEl.innerHTML = '<span class="badge badge--' + product.badge + '">' + product.badgeText + '</span>';
+    } else {
+      badgeEl.innerHTML = '';
+    }
+
+    /* Category */
+    document.getElementById('qvCategory').textContent = product.category;
+
+    /* Title */
+    document.getElementById('qvTitle').textContent = product.name;
+
+    /* Rating */
+    var stars = typeof generateStars === 'function' ? generateStars(product.rating) : '★★★★★';
+    document.getElementById('qvRating').innerHTML =
+      '<span class="stars" style="color:var(--color-gold)">' + stars + '</span>' +
+      '<span class="quick-view__rating-count">(' + product.reviews + ' reviews)</span>';
+
+    /* Price */
+    var priceHtml = '<span class="quick-view__price-current">$' + product.price.toFixed(2) + '</span>';
+    if (product.originalPrice) {
+      var disc = Math.round((1 - product.price / product.originalPrice) * 100);
+      priceHtml += '<span class="quick-view__price-original">$' + product.originalPrice.toFixed(2) + '</span>';
+      priceHtml += '<span class="quick-view__price-badge">−' + disc + '%</span>';
+    }
+    document.getElementById('qvPrice').innerHTML = priceHtml;
+
+    /* Description */
+    document.getElementById('qvDesc').textContent =
+      DESCRIPTIONS[product.category] || DESCRIPTIONS.Skincare;
+
+    /* Colors */
+    var colorsWrap = document.getElementById('qvColorsWrap');
+    var colorsEl = document.getElementById('qvColors');
+    if (product.colors && product.colors.length > 1) {
+      colorsWrap.style.display = 'block';
+      colorsEl.innerHTML = product.colors.map(function (c, i) {
+        return '<button class="quick-view__color ' + (i === 0 ? 'active' : '') + '" style="background:' + c + '" data-idx="' + i + '" aria-label="Shade ' + (i + 1) + '"></button>';
+      }).join('');
+
+      colorsEl.querySelectorAll('.quick-view__color').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          colorsEl.querySelectorAll('.quick-view__color').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          _qvColorIndex = parseInt(btn.dataset.idx, 10);
+          var newBg = 'background:' + product.colors[_qvColorIndex];
+          document.getElementById('qvImgMain').style.background = product.colors[_qvColorIndex];
+        });
+      });
+    } else {
+      colorsWrap.style.display = 'none';
+    }
+
+    /* Qty */
+    updateQtyDisplay();
+
+    /* View full link */
+    document.getElementById('qvViewFull').href = product.link || 'product.html';
+
+    /* Open */
+    var overlay = document.getElementById('quickViewOverlay');
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+
+    /* Focus trap */
+    setTimeout(function () {
+      var closeBtn = document.getElementById('qvClose');
+      if (closeBtn) closeBtn.focus();
+    }, 100);
+  };
+
+  function closeQuickView() {
+    var overlay = document.getElementById('quickViewOverlay');
+    if (overlay) overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    _qvProduct = null;
+  }
+
+  /* Build modal early so it's ready */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildModal);
+  } else {
+    buildModal();
+  }
+})();
