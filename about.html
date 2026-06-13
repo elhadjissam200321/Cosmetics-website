@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Zinée Cosmetics</title>
+  <meta name="description" content="Learn about Zinée Cosmetics — our story, values, and commitment to natural beauty." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar" id="announcementBar">
+  <div class="announcement-bar__slides">
+    <div class="announcement-bar__item">
+      <i class="fas fa-truck-fast"></i>
+      <span>Free shipping on orders over $50</span>
+    </div>
+    <div class="announcement-bar__item">
+      <i class="fas fa-leaf"></i>
+      <span>100% Natural &amp; Vegan Ingredients</span>
+    </div>
+  </div>
+  <button class="announcement-bar__close" onclick="document.getElementById('announcementBar').style.display='none'" aria-label="Close">
+    <i class="fas fa-times"></i>
+  </button>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__inner">
+      <button class="header__mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="header__logo">
+        <div class="header__logo-text">Zinée <span>Cosmetics</span></div>
+      </a>
+      <nav class="header__nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html#collections">Collections</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="header__action-btn" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i></button>
+        <button class="header__action-btn" id="wishlistBtn" aria-label="Wishlist"><i class="far fa-heart"></i></button>
+        <button class="header__action-btn" id="cartToggle" aria-label="Cart">
+          <i class="fas fa-bag-shopping"></i>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="shop.html#collections">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay__inner">
+    <form class="search-overlay__form" onsubmit="return false">
+      <i class="fas fa-search" style="font-size:22px;color:var(--color-gold)"></i>
+      <input type="text" class="search-overlay__input" placeholder="Search products..." id="searchInput" />
+    </form>
+  </div>
+  <button class="search-overlay__close" id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>About</span>
+    </div>
+    <div class="page-hero__eyebrow">Our Story</div>
+    <h1 class="page-hero__title">Beauty Born from Nature</h1>
+    <p class="page-hero__desc">Founded in Paris in 2018, Zinée Cosmetics is a celebration of natural beauty, conscious living, and timeless elegance.</p>
+  </div>
+</section>
+
+<!-- Story Section -->
+<section class="about-story">
+  <div class="container">
+    <div class="about-story__grid">
+      <div class="about-story__img-wrap">
+        <div style="width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,#f5ede6 0%,#e8c4a0 50%,#d4a87c 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px">
+          <div style="font-size:80px">🌸</div>
+          <div style="font-family:var(--font-heading);font-size:20px;color:var(--color-gold);letter-spacing:2px;font-style:italic">Since 2018</div>
+        </div>
+        <div class="about-story__img-accent" style="background:linear-gradient(135deg,#f5e6ee,#e8b4c8);display:flex;align-items:center;justify-content:center;font-size:48px">💄</div>
+      </div>
+      <div class="about-story__content">
+        <p class="section-subtitle">Who We Are</p>
+        <h2 class="section-title">A Brand Built on Authenticity</h2>
+        <p>Zinée Cosmetics was born from a simple belief: that beauty products should nourish your skin as much as they enhance it. Our founder, Zinée Amara, began her journey as a cosmetic chemist passionate about harnessing the power of nature.</p>
+        <p>Frustrated by products filled with harmful chemicals and empty promises, she spent three years developing formulas that combined cutting-edge science with the purest natural ingredients — from Moroccan rosehip to Provençal lavender and Arctic cloudberry.</p>
+        <p>Today, Zinée Cosmetics is loved by over 200,000 customers in 40+ countries. Every product we create carries our founder's original promise: luxury you can feel good about.</p>
+
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat__number">200K+</div>
+            <div class="about-stat__label">Happy Customers</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat__number">170+</div>
+            <div class="about-stat__label">Products</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat__number">40+</div>
+            <div class="about-stat__label">Countries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission Banner -->
+<section style="background:var(--color-black);padding:80px 0;text-align:center;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.04;font-size:400px;line-height:1">🌿</div>
+  <div class="container" style="position:relative;z-index:1">
+    <p style="font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--color-gold);margin-bottom:20px">Our Mission</p>
+    <h2 style="font-family:var(--font-heading);font-size:clamp(28px,4vw,52px);font-weight:700;color:var(--color-white);max-width:760px;margin:0 auto 24px;line-height:1.2">
+      "To create beauty products that <em style="color:var(--color-gold);font-style:italic">celebrate</em> every skin type, using only what nature provides at its finest."
+    </h2>
+    <p style="font-size:14px;color:rgba(255,255,255,0.5)">— Zinée Amara, Founder & CEO</p>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="about-values">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-subtitle">Our Commitments</p>
+      <h2 class="section-title">Values We Live By</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-card__icon">🌿</div>
+        <h3 class="value-card__title">Natural First</h3>
+        <p class="value-card__text">Every formula starts with nature. We use only ethically sourced, natural ingredients — no parabens, sulfates, or synthetic fragrances.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon">🐰</div>
+        <h3 class="value-card__title">Cruelty-Free</h3>
+        <p class="value-card__text">We are PETA-certified cruelty-free. No animal testing, ever. Our formulas are tested by real humans on real skin.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon">🌍</div>
+        <h3 class="value-card__title">Sustainable</h3>
+        <p class="value-card__text">From recyclable packaging to carbon-neutral shipping, we are committed to reducing our environmental footprint every day.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon">🌸</div>
+        <h3 class="value-card__title">Inclusive Beauty</h3>
+        <p class="value-card__text">Beauty has no singular look. Our products are designed, tested, and celebrated across all skin tones, types, and ages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="section" style="background:var(--color-white)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-subtitle">From Nature to You</p>
+      <h2 class="section-title">Our Craft</h2>
+      <p class="section-description">Every Zinée product goes through a rigorous 6-stage process before reaching your hands.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px">
+      <div style="text-align:center;padding:32px 24px">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.15),rgba(201,169,110,0.3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">🌱</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-gold);margin-bottom:8px">Step 01</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:10px">Ethical Sourcing</h3>
+        <p style="font-size:13px;color:var(--color-text-light);line-height:1.8">We partner with certified sustainable farms and cooperatives to source the highest quality botanical ingredients.</p>
+      </div>
+      <div style="text-align:center;padding:32px 24px">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.15),rgba(201,169,110,0.3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">🔬</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-gold);margin-bottom:8px">Step 02</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:10px">R&D Lab Testing</h3>
+        <p style="font-size:13px;color:var(--color-text-light);line-height:1.8">Our team of cosmetic scientists tests hundreds of formulations to find the perfect balance of efficacy and skin compatibility.</p>
+      </div>
+      <div style="text-align:center;padding:32px 24px">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.15),rgba(201,169,110,0.3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">👩‍⚕️</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-gold);margin-bottom:8px">Step 03</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:10px">Dermatologist Approval</h3>
+        <p style="font-size:13px;color:var(--color-text-light);line-height:1.8">Every product receives independent dermatologist review and clinical testing to ensure safety for sensitive skin.</p>
+      </div>
+      <div style="text-align:center;padding:32px 24px">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.15),rgba(201,169,110,0.3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">🏭</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-gold);margin-bottom:8px">Step 04</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:10px">Clean Manufacturing</h3>
+        <p style="font-size:13px;color:var(--color-text-light);line-height:1.8">Products are manufactured in ISO-certified facilities using renewable energy and zero-waste processes.</p>
+      </div>
+      <div style="text-align:center;padding:32px 24px">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.15),rgba(201,169,110,0.3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">📦</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-gold);margin-bottom:8px">Step 05</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:10px">Eco Packaging</h3>
+        <p style="font-size:13px;color:var(--color-text-light);line-height:1.8">We use recycled glass, biodegradable materials, and FSC-certified paper. Our boxes are 100% plastic-free.</p>
+      </div>
+      <div style="text-align:center;padding:32px 24px">
+        <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.15),rgba(201,169,110,0.3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">💌</div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-gold);margin-bottom:8px">Step 06</div>
+        <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:10px">Delivered with Care</h3>
+        <p style="font-size:13px;color:var(--color-text-light);line-height:1.8">Carbon-offset shipping worldwide. Every order is packed by hand and includes a personal note from the team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="team-section" style="background:var(--color-cream)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-subtitle">The People</p>
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-description">A passionate group of beauty experts, scientists, and dreamers united by a love for natural cosmetics.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-card__img" style="background:linear-gradient(135deg,#f5ede6,#e8c4a0);display:flex;align-items:center;justify-content:center;font-size:64px">👩</div>
+        <h3 class="team-card__name">Zinée Amara</h3>
+        <div class="team-card__role">Founder & CEO</div>
+        <p class="team-card__bio">A cosmetic chemist turned entrepreneur with 15 years of industry experience. Zinée's vision is to make luxury natural beauty accessible to all.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-card__img" style="background:linear-gradient(135deg,#e6f0f5,#c4d8e8);display:flex;align-items:center;justify-content:center;font-size:64px">👩‍🔬</div>
+        <h3 class="team-card__name">Dr. Sophie Martin</h3>
+        <div class="team-card__role">Head of R&D</div>
+        <p class="team-card__bio">PhD in Cosmetic Science from Sorbonne. Sophie leads our formulation team with a focus on innovation and skin-first ingredient selection.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-card__img" style="background:linear-gradient(135deg,#f5e6ee,#e8b4c8);display:flex;align-items:center;justify-content:center;font-size:64px">👩‍🎨</div>
+        <h3 class="team-card__name">Camille Dubois</h3>
+        <div class="team-card__role">Creative Director</div>
+        <p class="team-card__bio">Former art director at Lancôme, Camille brings the Zinée aesthetic to life — from packaging design to campaign visuals and brand storytelling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="section" style="background:var(--color-white)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-subtitle">Certified Excellence</p>
+      <h2 class="section-title">Our Certifications</h2>
+    </div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:32px;margin-top:48px">
+      <div style="text-align:center;padding:28px;border:1px solid var(--color-border);border-radius:16px;min-width:140px">
+        <div style="font-size:40px;margin-bottom:10px">🐰</div>
+        <div style="font-weight:600;font-size:13px;color:var(--color-black)">PETA Certified</div>
+        <div style="font-size:11px;color:var(--color-text-light)">Cruelty-Free</div>
+      </div>
+      <div style="text-align:center;padding:28px;border:1px solid var(--color-border);border-radius:16px;min-width:140px">
+        <div style="font-size:40px;margin-bottom:10px">🌿</div>
+        <div style="font-weight:600;font-size:13px;color:var(--color-black)">Ecocert</div>
+        <div style="font-size:11px;color:var(--color-text-light)">Organic Certified</div>
+      </div>
+      <div style="text-align:center;padding:28px;border:1px solid var(--color-border);border-radius:16px;min-width:140px">
+        <div style="font-size:40px;margin-bottom:10px">🌱</div>
+        <div style="font-weight:600;font-size:13px;color:var(--color-black)">Vegan Society</div>
+        <div style="font-size:11px;color:var(--color-text-light)">100% Vegan</div>
+      </div>
+      <div style="text-align:center;padding:28px;border:1px solid var(--color-border);border-radius:16px;min-width:140px">
+        <div style="font-size:40px;margin-bottom:10px">♻️</div>
+        <div style="font-weight:600;font-size:13px;color:var(--color-black)">Carbon Neutral</div>
+        <div style="font-size:11px;color:var(--color-text-light)">Offset Shipping</div>
+      </div>
+      <div style="text-align:center;padding:28px;border:1px solid var(--color-border);border-radius:16px;min-width:140px">
+        <div style="font-size:40px;margin-bottom:10px">👩‍⚕️</div>
+        <div style="font-weight:600;font-size:13px;color:var(--color-black)">Dermatologist</div>
+        <div style="font-size:11px;color:var(--color-text-light)">Tested & Approved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--color-beige);padding:80px 0;text-align:center">
+  <div class="container">
+    <p class="section-subtitle">Ready to Glow?</p>
+    <h2 class="section-title" style="margin-bottom:20px">Discover Your Beauty Ritual</h2>
+    <p style="font-size:15px;color:var(--color-text-light);max-width:480px;margin:0 auto 36px;line-height:1.8">Explore our full range of natural cosmetics and find the perfect routine for your unique skin.</p>
+    <a href="shop.html" class="btn btn--primary">Shop All Products</a>
+  </div>
+</section>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">Your Cart (<span id="cartItemCount">0</span>)</h2>
+    <button class="cart-drawer__close" id="cartClose" aria-label="Close cart"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-drawer__body" id="cartBody">
+    <div class="cart-drawer__empty" id="cartEmpty">
+      <i class="fas fa-bag-shopping"></i>
+      <p>Your cart is empty</p>
+      <a href="shop.html" class="btn btn--primary btn--sm">Discover Products</a>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+    <div class="cart-drawer__subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="cart-drawer__free-shipping" id="freeShippingMsg"></div>
+    <div class="cart-drawer__total">
+      <span class="cart-drawer__total-label">Total</span>
+      <span class="cart-drawer__total-amount" id="cartTotal">$0.00</span>
+    </div>
+    <a href="#" class="btn btn--primary btn--full" style="margin-bottom:10px">Checkout</a>
+    <a href="shop.html" class="btn btn--outline btn--full">Continue Shopping</a>
+  </div>
+</div>
+<div class="mobile-overlay" id="cartOverlay"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <div class="header__logo-text">Zinée <span>Cosmetics</span></div>
+        <p class="footer__tagline">Luxury cosmetics crafted with nature's finest ingredients. Beauty that respects you and the planet.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer__social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer__social-link"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="footer__social-link"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Shop</h4>
+        <ul class="footer__links">
+          <li><a href="shop.html?cat=skincare">Skincare</a></li>
+          <li><a href="shop.html?cat=makeup">Makeup</a></li>
+          <li><a href="shop.html?cat=fragrance">Fragrance</a></li>
+          <li><a href="shop.html?cat=body">Body Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Help</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Contact</h4>
+        <div class="footer__contact-item"><i class="fas fa-envelope"></i><span>hello@zineecosmetics.com</span></div>
+        <div class="footer__contact-item"><i class="fas fa-phone"></i><span>+33 1 23 45 67 89</span></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Zinée Cosmetics. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

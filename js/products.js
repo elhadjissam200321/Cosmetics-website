@@ -1,0 +1,429 @@
+/* ========================================
+   PRODUCT DATA
+   ======================================== */
+const PRODUCTS = [
+  // SKINCARE
+  {
+    id: 1,
+    name: 'Rose Glow Vitamin C Serum',
+    category: 'Skincare',
+    price: 58,
+    originalPrice: 72,
+    rating: 4.9,
+    reviews: 128,
+    emoji: '🌹',
+    bgGradient: 'linear-gradient(135deg,#f5ede6,#e8c4a0)',
+    badge: 'sale',
+    badgeText: 'Sale',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#f5ede6', '#e8c4a0', '#c9a96e'],
+    tags: ['brightening', 'anti-aging', 'vitamin-c']
+  },
+  {
+    id: 2,
+    name: 'Hydra Boost Moisturizer',
+    category: 'Skincare',
+    price: 46,
+    originalPrice: null,
+    rating: 4.8,
+    reviews: 94,
+    emoji: '💧',
+    bgGradient: 'linear-gradient(135deg,#e6f0f5,#c4d8e8)',
+    badge: 'new',
+    badgeText: 'New',
+    isNew: true,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#c4d8e8', '#a0c0d4', '#7baac0'],
+    tags: ['hydrating', 'moisturizing', 'all-skin']
+  },
+  {
+    id: 3,
+    name: 'Retinol Night Repair Cream',
+    category: 'Skincare',
+    price: 68,
+    originalPrice: null,
+    rating: 4.7,
+    reviews: 76,
+    emoji: '✨',
+    bgGradient: 'linear-gradient(135deg,#f0e6f5,#d4c4e8)',
+    badge: 'bestseller',
+    badgeText: 'Bestseller',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#d4c4e8', '#b8a8d4', '#9b8bbf'],
+    tags: ['anti-aging', 'night-care', 'repair']
+  },
+  {
+    id: 4,
+    name: 'Gentle Cleansing Milk',
+    category: 'Skincare',
+    price: 32,
+    originalPrice: null,
+    rating: 4.6,
+    reviews: 61,
+    emoji: '🥛',
+    bgGradient: 'linear-gradient(135deg,#f5f5e8,#e8e8c4)',
+    badge: null,
+    badgeText: null,
+    isNew: false,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#f5f5e8', '#e8e8c4', '#dcdca0'],
+    tags: ['cleansing', 'gentle', 'sensitive']
+  },
+  // MAKEUP
+  {
+    id: 5,
+    name: 'Velvet Matte Lipstick',
+    category: 'Makeup',
+    price: 28,
+    originalPrice: 35,
+    rating: 4.9,
+    reviews: 215,
+    emoji: '💄',
+    bgGradient: 'linear-gradient(135deg,#f5e6ee,#e8b4c8)',
+    badge: 'sale',
+    badgeText: '-20%',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#c25c5c', '#e8a4a4', '#8b2020', '#d4a0a0', '#6b0000'],
+    tags: ['lips', 'matte', 'long-lasting']
+  },
+  {
+    id: 6,
+    name: 'Glow Highlighter Palette',
+    category: 'Makeup',
+    price: 42,
+    originalPrice: null,
+    rating: 4.8,
+    reviews: 143,
+    emoji: '🌟',
+    bgGradient: 'linear-gradient(135deg,#f5f0e6,#e8dcc4)',
+    badge: 'new',
+    badgeText: 'New',
+    isNew: true,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#c9a96e', '#e8c870', '#d4b85c', '#f0d888'],
+    tags: ['highlighter', 'glow', 'face']
+  },
+  {
+    id: 7,
+    name: 'Skin Perfector Foundation',
+    category: 'Makeup',
+    price: 52,
+    originalPrice: null,
+    rating: 4.7,
+    reviews: 187,
+    emoji: '🎨',
+    bgGradient: 'linear-gradient(135deg,#f5ede6,#dcc4a8)',
+    badge: 'bestseller',
+    badgeText: 'Bestseller',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#f5dcc8', '#e8c4a0', '#d4a87c', '#c09060', '#a87848'],
+    tags: ['foundation', 'coverage', 'skin']
+  },
+  {
+    id: 8,
+    name: 'Volume Mascara',
+    category: 'Makeup',
+    price: 24,
+    originalPrice: null,
+    rating: 4.6,
+    reviews: 98,
+    emoji: '👁',
+    bgGradient: 'linear-gradient(135deg,#2a2a2a,#4a4a4a)',
+    badge: null,
+    badgeText: null,
+    isNew: true,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#1a1a1a', '#4a3030', '#303048'],
+    tags: ['mascara', 'lashes', 'eyes']
+  },
+  // FRAGRANCE
+  {
+    id: 9,
+    name: 'Rose Elixir Eau de Parfum',
+    category: 'Fragrance',
+    price: 89,
+    originalPrice: 110,
+    rating: 4.9,
+    reviews: 162,
+    emoji: '🌹',
+    bgGradient: 'linear-gradient(135deg,#f5e6ee,#e8b4c8)',
+    badge: 'sale',
+    badgeText: 'Sale',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#e8b4c8', '#d4a0b4', '#c08ca0'],
+    tags: ['floral', 'romantic', 'long-lasting']
+  },
+  {
+    id: 10,
+    name: 'Ambre Noir Body Mist',
+    category: 'Fragrance',
+    price: 36,
+    originalPrice: null,
+    rating: 4.7,
+    reviews: 89,
+    emoji: '🌙',
+    bgGradient: 'linear-gradient(135deg,#2a2015,#4a3820)',
+    badge: 'new',
+    badgeText: 'New',
+    isNew: true,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#4a3820', '#6a5030', '#8a7040'],
+    tags: ['amber', 'woody', 'evening']
+  },
+  {
+    id: 11,
+    name: 'Fleur Blanche Perfume',
+    category: 'Fragrance',
+    price: 76,
+    originalPrice: null,
+    rating: 4.8,
+    reviews: 54,
+    emoji: '🌸',
+    bgGradient: 'linear-gradient(135deg,#f5f0e8,#ede8e0)',
+    badge: null,
+    badgeText: null,
+    isNew: false,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#f5f0e8', '#e8e0d4', '#dcd4c8'],
+    tags: ['floral', 'white-flowers', 'elegant']
+  },
+  {
+    id: 12,
+    name: 'Oud & Cedar Perfume',
+    category: 'Fragrance',
+    price: 124,
+    originalPrice: null,
+    rating: 4.9,
+    reviews: 43,
+    emoji: '🪵',
+    bgGradient: 'linear-gradient(135deg,#3a2010,#5a3820)',
+    badge: 'bestseller',
+    badgeText: 'Bestseller',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#5a3820', '#7a5030', '#9a6840'],
+    tags: ['woody', 'oud', 'luxury']
+  },
+  // BODY CARE
+  {
+    id: 13,
+    name: 'Argan Body Oil',
+    category: 'Body',
+    price: 44,
+    originalPrice: null,
+    rating: 4.8,
+    reviews: 121,
+    emoji: '🌿',
+    bgGradient: 'linear-gradient(135deg,#e6f5e8,#c4e8c8)',
+    badge: 'bestseller',
+    badgeText: 'Bestseller',
+    isNew: false,
+    isBestseller: true,
+    link: 'product.html',
+    colors: ['#c4e8c8', '#a8d4ac', '#8cc090'],
+    tags: ['body-oil', 'moisturizing', 'argan']
+  },
+  {
+    id: 14,
+    name: 'Shea Butter Body Cream',
+    category: 'Body',
+    price: 38,
+    originalPrice: 48,
+    rating: 4.7,
+    reviews: 88,
+    emoji: '🧴',
+    bgGradient: 'linear-gradient(135deg,#f5f0e6,#e8dcc4)',
+    badge: 'sale',
+    badgeText: '-21%',
+    isNew: false,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#e8dcc4', '#d4c8a8', '#c0b48c'],
+    tags: ['body-cream', 'shea-butter', 'rich']
+  },
+  {
+    id: 15,
+    name: 'Rose Sugar Body Scrub',
+    category: 'Body',
+    price: 29,
+    originalPrice: null,
+    rating: 4.6,
+    reviews: 67,
+    emoji: '🌹',
+    bgGradient: 'linear-gradient(135deg,#f5e6ee,#e8c4d4)',
+    badge: 'new',
+    badgeText: 'New',
+    isNew: true,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#e8c4d4', '#d4a8bc', '#c08ca4'],
+    tags: ['scrub', 'exfoliating', 'rose']
+  },
+  {
+    id: 16,
+    name: 'Lavender Bath Salts',
+    category: 'Body',
+    price: 22,
+    originalPrice: null,
+    rating: 4.7,
+    reviews: 54,
+    emoji: '💜',
+    bgGradient: 'linear-gradient(135deg,#ede6f5,#d4c4e8)',
+    badge: null,
+    badgeText: null,
+    isNew: false,
+    isBestseller: false,
+    link: 'product.html',
+    colors: ['#d4c4e8', '#c0b0d4', '#ac9cc0'],
+    tags: ['bath', 'lavender', 'relaxing']
+  }
+];
+
+/* ========================================
+   PRODUCT CARD RENDERER
+   ======================================== */
+function createProductCard(product) {
+  const stars = generateStars(product.rating);
+  const discountPercent = product.originalPrice
+    ? Math.round((1 - product.price / product.originalPrice) * 100)
+    : null;
+
+  const badgeHtml = product.badge
+    ? `<span class="badge badge--${product.badge}">${product.badgeText}</span>`
+    : '';
+
+  const colorSwatches = product.colors && product.colors.length > 1
+    ? `<div class="product-card__colors">
+        ${product.colors.slice(0, 4).map((c, i) => `
+          <div class="color-swatch ${i === 0 ? 'active' : ''}" style="background:${c}" title="Shade ${i + 1}"></div>
+        `).join('')}
+       </div>`
+    : '';
+
+  return `
+    <div class="product-card" data-id="${product.id}">
+      <div class="product-card__img-wrap">
+        <div class="product-card__img product-card__img--main" style="background:${product.bgGradient};display:flex;align-items:center;justify-content:center;font-size:72px">${product.emoji}</div>
+        <div class="product-card__img--alt" style="background:${product.bgGradient};display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+          <div style="font-size:52px;opacity:0.7">${product.emoji}</div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:rgba(0,0,0,0.5);text-transform:uppercase">${product.category}</div>
+        </div>
+        <div class="product-card__badges">${badgeHtml}</div>
+        <div class="product-card__actions">
+          <button class="product-card__action wishlist-btn" aria-label="Add to wishlist" onclick="toggleWishlist(this, ${product.id})">
+            <i class="far fa-heart"></i>
+          </button>
+          <a class="product-card__action" href="${product.link}" aria-label="Quick view" title="View Product">
+            <i class="far fa-eye"></i>
+          </a>
+          <button class="product-card__action" aria-label="Compare" title="Compare">
+            <i class="fas fa-shuffle"></i>
+          </button>
+        </div>
+        <button class="product-card__add-to-cart" onclick="addToCart({id:${product.id},name:'${product.name.replace(/'/g, "\\'")}',price:${product.price},emoji:'${product.emoji}',category:'${product.category}'})">
+          Add to Cart
+        </button>
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__category">${product.category}</div>
+        <h3 class="product-card__name"><a href="${product.link}">${product.name}</a></h3>
+        <div class="product-card__rating">
+          <div class="stars" style="font-size:12px">${stars}</div>
+          <span class="product-card__rating-count">(${product.reviews})</span>
+        </div>
+        <div class="product-card__price">
+          <span class="product-card__price-current">$${product.price.toFixed(2)}</span>
+          ${product.originalPrice ? `<span class="product-card__price-original">$${product.originalPrice.toFixed(2)}</span>` : ''}
+          ${discountPercent ? `<span class="product-card__price-discount">-${discountPercent}%</span>` : ''}
+        </div>
+        ${colorSwatches}
+      </div>
+    </div>
+  `;
+}
+
+function generateStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+}
+
+function initProductCards() {
+  // Color swatch switching
+  document.querySelectorAll('.product-card__colors').forEach(wrap => {
+    wrap.querySelectorAll('.color-swatch').forEach(swatch => {
+      swatch.addEventListener('click', e => {
+        e.stopPropagation();
+        wrap.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        const card = swatch.closest('.product-card');
+        const mainImg = card.querySelector('.product-card__img--main');
+        if (mainImg) mainImg.style.background = swatch.style.background;
+      });
+    });
+  });
+}
+
+/* ========================================
+   WISHLIST
+   ======================================== */
+let wishlist = JSON.parse(localStorage.getItem('zinee-wishlist') || '[]');
+
+function toggleWishlist(btn, productId) {
+  const icon = btn.querySelector('i');
+  const inWishlist = wishlist.includes(productId);
+
+  if (inWishlist) {
+    wishlist = wishlist.filter(id => id !== productId);
+    icon.className = 'far fa-heart';
+    btn.classList.remove('active');
+    showToast('Removed from wishlist', 'success');
+  } else {
+    wishlist.push(productId);
+    icon.className = 'fas fa-heart';
+    btn.classList.add('active');
+    showToast('Added to wishlist ♡', 'success');
+  }
+
+  localStorage.setItem('zinee-wishlist', JSON.stringify(wishlist));
+}
+
+/* Render grids on homepage */
+function renderHomeGrids() {
+  const newArrivalsGrid = document.getElementById('newArrivalsGrid');
+  const bestsellersGrid = document.getElementById('bestsellersGrid');
+
+  if (newArrivalsGrid) {
+    const newProducts = PRODUCTS.filter(p => p.isNew).concat(
+      PRODUCTS.filter(p => !p.isNew)
+    ).slice(0, 4);
+    newArrivalsGrid.innerHTML = newProducts.map(p => createProductCard(p)).join('');
+    initProductCards();
+  }
+
+  if (bestsellersGrid) {
+    const bestsellers = PRODUCTS.filter(p => p.isBestseller).slice(0, 4);
+    bestsellersGrid.innerHTML = bestsellers.map(p => createProductCard(p)).join('');
+    initProductCards();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderHomeGrids);

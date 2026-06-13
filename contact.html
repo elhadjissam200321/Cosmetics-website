@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Zinée Cosmetics</title>
+  <meta name="description" content="Get in touch with the Zinée Cosmetics team. We're here to help with your beauty questions and orders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar" id="announcementBar">
+  <div class="announcement-bar__slides">
+    <div class="announcement-bar__item">
+      <i class="fas fa-truck-fast"></i>
+      <span>Free shipping on orders over $50</span>
+    </div>
+    <div class="announcement-bar__item">
+      <i class="fas fa-leaf"></i>
+      <span>100% Natural &amp; Vegan Ingredients</span>
+    </div>
+  </div>
+  <button class="announcement-bar__close" onclick="document.getElementById('announcementBar').style.display='none'" aria-label="Close">
+    <i class="fas fa-times"></i>
+  </button>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__inner">
+      <button class="header__mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="header__logo">
+        <div class="header__logo-text">Zinée <span>Cosmetics</span></div>
+      </a>
+      <nav class="header__nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html#collections">Collections</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="header__action-btn" id="searchToggle" aria-label="Search"><i class="fas fa-search"></i></button>
+        <button class="header__action-btn" id="wishlistBtn" aria-label="Wishlist"><i class="far fa-heart"></i></button>
+        <button class="header__action-btn" id="cartToggle" aria-label="Cart">
+          <i class="fas fa-bag-shopping"></i>
+          <span class="header__cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="shop.html#collections">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay__inner">
+    <form class="search-overlay__form" onsubmit="return false">
+      <i class="fas fa-search" style="font-size:22px;color:var(--color-gold)"></i>
+      <input type="text" class="search-overlay__input" placeholder="Search products..." id="searchInput" />
+    </form>
+  </div>
+  <button class="search-overlay__close" id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Contact</span>
+    </div>
+    <div class="page-hero__eyebrow">Get in Touch</div>
+    <h1 class="page-hero__title">We're Here for You</h1>
+    <p class="page-hero__desc">Have a question about your order, a product recommendation, or just want to say hello? Our team is always happy to help.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" style="background:var(--color-cream)">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2 class="contact-info__title">Let's Talk Beauty</h2>
+        <p class="contact-info__text">Whether you need help choosing the right product for your skin type, tracking an order, or exploring wholesale partnerships — our expert team responds within 24 hours.</p>
+
+        <div class="contact-method">
+          <div class="contact-method__icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="contact-method__title">Email Us</div>
+            <div class="contact-method__value">hello@zineecosmetics.com</div>
+            <div class="contact-method__value" style="font-size:11px;color:var(--color-text-light);margin-top:2px">Response within 24 hours</div>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method__icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="contact-method__title">Call Us</div>
+            <div class="contact-method__value">+33 1 23 45 67 89</div>
+            <div class="contact-method__value" style="font-size:11px;color:var(--color-text-light);margin-top:2px">Mon–Fri: 9am – 6pm CET</div>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method__icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <div class="contact-method__title">Visit Us</div>
+            <div class="contact-method__value">123 Beauty Boulevard<br />Paris, France 75001</div>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method__icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="contact-method__title">WhatsApp</div>
+            <div class="contact-method__value">+33 6 98 76 54 32</div>
+            <div class="contact-method__value" style="font-size:11px;color:var(--color-text-light);margin-top:2px">Daily: 8am – 10pm CET</div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div style="margin-top:36px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--color-text);margin-bottom:16px">Follow Us</div>
+          <div style="display:flex;gap:12px">
+            <a href="#" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--color-text);transition:all 0.3s" onmouseover="this.style.background='#E1306C';this.style.borderColor='#E1306C';this.style.color='#fff'" onmouseout="this.style.background='';this.style.borderColor='';this.style.color=''"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--color-text);transition:all 0.3s" onmouseover="this.style.background='#1877F2';this.style.borderColor='#1877F2';this.style.color='#fff'" onmouseout="this.style.background='';this.style.borderColor='';this.style.color=''"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--color-text);transition:all 0.3s" onmouseover="this.style.background='#000';this.style.borderColor='#000';this.style.color='#fff'" onmouseout="this.style.background='';this.style.borderColor='';this.style.color=''"><i class="fab fa-tiktok"></i></a>
+            <a href="#" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--color-text);transition:all 0.3s" onmouseover="this.style.background='#E60023';this.style.borderColor='#E60023';this.style.color='#fff'" onmouseout="this.style.background='';this.style.borderColor='';this.style.color=''"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h3 style="font-family:var(--font-heading);font-size:24px;font-weight:600;color:var(--color-black);margin-bottom:8px">Send Us a Message</h3>
+        <p style="font-size:13px;color:var(--color-text-light);margin-bottom:28px">Fill in the form below and we'll get back to you as soon as possible.</p>
+
+        <form id="contactForm" onsubmit="handleContactForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name *</label>
+              <input type="text" id="firstName" class="form-control" placeholder="Your first name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="form-control" placeholder="Your last name" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address *</label>
+            <input type="email" id="email" class="form-control" placeholder="your@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input type="tel" id="phone" class="form-control" placeholder="+1 234 567 8900" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject *</label>
+            <select id="subject" class="form-control" required style="appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a7a7a'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer">
+              <option value="">Select a subject</option>
+              <option value="order">Order Inquiry</option>
+              <option value="product">Product Question</option>
+              <option value="return">Returns & Refunds</option>
+              <option value="shipping">Shipping & Tracking</option>
+              <option value="wholesale">Wholesale Partnership</option>
+              <option value="press">Press & Media</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Message *</label>
+            <textarea id="message" class="form-control" placeholder="Tell us how we can help you..." required></textarea>
+          </div>
+
+          <div class="form-group" style="display:flex;align-items:flex-start;gap:12px">
+            <input type="checkbox" id="newsletter-opt" style="width:16px;height:16px;accent-color:var(--color-gold);margin-top:2px;flex-shrink:0;cursor:pointer" />
+            <label for="newsletter-opt" style="font-size:12px;color:var(--color-text-light);cursor:pointer;line-height:1.6">Subscribe to our newsletter for exclusive offers and beauty tips (optional)</label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section" style="background:var(--color-white)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:48px">
+      <p class="section-subtitle">Quick Answers</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          How long does shipping take?
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">Standard shipping takes 3–5 business days within Europe and 7–14 business days internationally. Express shipping (1–2 days) is available at checkout. All orders over $50 qualify for free standard shipping.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          What is your return policy?
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">We offer a 30-day hassle-free return policy. If you're not completely satisfied, simply return the product in its original packaging for a full refund or exchange. Opened products may be subject to our satisfaction guarantee terms.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Are your products suitable for sensitive skin?
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">Yes! All Zinée products are dermatologist-tested and formulated with sensitive skin in mind. We clearly label each product with its skin type suitability. We recommend doing a patch test before first use if you have very sensitive skin or known allergies.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Do you offer wholesale or bulk orders?
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">Yes, we welcome wholesale partnerships with spas, salons, boutiques, and retailers. Please select "Wholesale Partnership" in the contact form above or email us at wholesale@zineecosmetics.com with details about your business.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Where are your products made?
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">All Zinée products are formulated and manufactured in France in ISO-certified facilities using renewable energy. Our key ingredients are ethically sourced from partner farms across Morocco, Provence, and Scandinavia.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          Can I track my order?
+          <i class="fas fa-plus"></i>
+        </div>
+        <div class="faq-answer">Absolutely! Once your order ships, you'll receive a confirmation email with a tracking number. You can track your package in real-time through our website or the carrier's tracking portal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--color-white);
+  transition: box-shadow 0.3s;
+}
+.faq-item:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-black);
+}
+.faq-question i {
+  font-size: 14px;
+  color: var(--color-gold);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+.faq-answer {
+  font-size: 14px;
+  color: var(--color-text-light);
+  line-height: 1.8;
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  padding: 0 24px 20px;
+}
+.faq-item.open .faq-question i {
+  transform: rotate(45deg);
+}
+</style>
+
+<!-- Map Placeholder -->
+<section style="background:var(--color-beige);padding:60px 0">
+  <div class="container">
+    <div style="background:var(--color-beige-dark);border-radius:16px;height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;border:1px solid var(--color-border)">
+      <i class="fas fa-location-dot" style="font-size:48px;color:var(--color-gold)"></i>
+      <div style="font-family:var(--font-heading);font-size:20px;font-weight:600;color:var(--color-black)">Our Flagship Store</div>
+      <div style="font-size:14px;color:var(--color-text-light)">123 Beauty Boulevard, Paris, France 75001</div>
+      <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">Your Cart (<span id="cartItemCount">0</span>)</h2>
+    <button class="cart-drawer__close" id="cartClose" aria-label="Close cart"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-drawer__body" id="cartBody">
+    <div class="cart-drawer__empty" id="cartEmpty">
+      <i class="fas fa-bag-shopping"></i>
+      <p>Your cart is empty</p>
+      <a href="shop.html" class="btn btn--primary btn--sm">Discover Products</a>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+    <div class="cart-drawer__subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="cart-drawer__free-shipping" id="freeShippingMsg"></div>
+    <div class="cart-drawer__total">
+      <span class="cart-drawer__total-label">Total</span>
+      <span class="cart-drawer__total-amount" id="cartTotal">$0.00</span>
+    </div>
+    <a href="#" class="btn btn--primary btn--full" style="margin-bottom:10px">Checkout</a>
+    <a href="shop.html" class="btn btn--outline btn--full">Continue Shopping</a>
+  </div>
+</div>
+<div class="mobile-overlay" id="cartOverlay"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <div class="header__logo-text">Zinée <span>Cosmetics</span></div>
+        <p class="footer__tagline">Luxury cosmetics crafted with nature's finest ingredients. Beauty that respects you and the planet.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer__social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer__social-link"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="footer__social-link"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Shop</h4>
+        <ul class="footer__links">
+          <li><a href="shop.html?cat=skincare">Skincare</a></li>
+          <li><a href="shop.html?cat=makeup">Makeup</a></li>
+          <li><a href="shop.html?cat=fragrance">Fragrance</a></li>
+          <li><a href="shop.html?cat=body">Body Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Help</h4>
+        <ul class="footer__links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Contact</h4>
+        <div class="footer__contact-item"><i class="fas fa-envelope"></i><span>hello@zineecosmetics.com</span></div>
+        <div class="footer__contact-item"><i class="fas fa-phone"></i><span>+33 1 23 45 67 89</span></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Zinée Cosmetics. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+function handleContactForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById('contactForm').innerHTML = `
+      <div style="text-align:center;padding:40px 0">
+        <div style="font-size:56px;margin-bottom:16px">✅</div>
+        <h3 style="font-family:var(--font-heading);font-size:24px;font-weight:600;color:var(--color-black);margin-bottom:12px">Message Sent!</h3>
+        <p style="font-size:14px;color:var(--color-text-light);line-height:1.8">Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+      </div>
+    `;
+    showToast('Message sent successfully!', 'success');
+  }, 1500);
+}
+
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
