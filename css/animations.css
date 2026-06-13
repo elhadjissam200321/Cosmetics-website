@@ -1,0 +1,473 @@
+/* ========================================
+   ZINÉE COSMETICS — ANIMATION SYSTEM
+   Inspired by Shopify Dawn & Prestige themes
+   ======================================== */
+
+/* ---- Base animation setup ---- */
+:root {
+  --anim-duration: 0.7s;
+  --anim-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --anim-ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --anim-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --anim-delay-step: 80ms;
+}
+
+/* ---- Animate wrapper: hides until triggered ---- */
+[data-animate] {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+[data-animate].is-visible {
+  animation-fill-mode: both;
+}
+
+/* ========================================
+   FADE UP (Dawn's default — most elements)
+   ======================================== */
+[data-animate="fade-up"] {
+  transform: translateY(40px);
+  opacity: 0;
+  transition:
+    transform var(--anim-duration) var(--anim-ease),
+    opacity var(--anim-duration) ease;
+}
+
+[data-animate="fade-up"].is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ========================================
+   FADE IN (subtle, for backgrounds & overlays)
+   ======================================== */
+[data-animate="fade-in"] {
+  opacity: 0;
+  transition: opacity calc(var(--anim-duration) * 1.2) ease;
+}
+
+[data-animate="fade-in"].is-visible {
+  opacity: 1;
+}
+
+/* ========================================
+   SLIDE IN FROM LEFT
+   ======================================== */
+[data-animate="slide-left"] {
+  transform: translateX(-60px);
+  opacity: 0;
+  transition:
+    transform var(--anim-duration) var(--anim-ease),
+    opacity var(--anim-duration) ease;
+}
+
+[data-animate="slide-left"].is-visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ========================================
+   SLIDE IN FROM RIGHT
+   ======================================== */
+[data-animate="slide-right"] {
+  transform: translateX(60px);
+  opacity: 0;
+  transition:
+    transform var(--anim-duration) var(--anim-ease),
+    opacity var(--anim-duration) ease;
+}
+
+[data-animate="slide-right"].is-visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ========================================
+   SCALE REVEAL (Prestige — product images)
+   ======================================== */
+[data-animate="scale-up"] {
+  transform: scale(0.92);
+  opacity: 0;
+  transition:
+    transform calc(var(--anim-duration) * 1.1) var(--anim-ease),
+    opacity var(--anim-duration) ease;
+}
+
+[data-animate="scale-up"].is-visible {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ========================================
+   CLIP REVEAL (Prestige's signature reveal)
+   ======================================== */
+[data-animate="clip-reveal"] {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path calc(var(--anim-duration) * 1.4) var(--anim-ease-out),
+    opacity 0.2s ease;
+}
+
+[data-animate="clip-reveal"].is-visible {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+}
+
+/* ========================================
+   WIPE UP (cards, tiles — from bottom)
+   ======================================== */
+[data-animate="wipe-up"] {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path calc(var(--anim-duration) * 1.2) var(--anim-ease-out);
+}
+
+[data-animate="wipe-up"].is-visible {
+  clip-path: inset(0% 0 0 0);
+}
+
+/* ========================================
+   LINE REVEAL (headings — Dawn style)
+   ======================================== */
+.line-reveal-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+[data-animate="line-reveal"] {
+  transform: translateY(100%);
+  opacity: 0;
+  transition:
+    transform calc(var(--anim-duration) * 1.1) var(--anim-spring),
+    opacity 0.3s ease;
+}
+
+[data-animate="line-reveal"].is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ========================================
+   STAGGER DELAYS (grid children)
+   ======================================== */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    transform var(--anim-duration) var(--anim-ease),
+    opacity var(--anim-duration) ease;
+}
+
+[data-stagger].is-visible > *:nth-child(1) { transition-delay: 0ms; }
+[data-stagger].is-visible > *:nth-child(2) { transition-delay: var(--anim-delay-step); }
+[data-stagger].is-visible > *:nth-child(3) { transition-delay: calc(var(--anim-delay-step) * 2); }
+[data-stagger].is-visible > *:nth-child(4) { transition-delay: calc(var(--anim-delay-step) * 3); }
+[data-stagger].is-visible > *:nth-child(5) { transition-delay: calc(var(--anim-delay-step) * 4); }
+[data-stagger].is-visible > *:nth-child(6) { transition-delay: calc(var(--anim-delay-step) * 5); }
+[data-stagger].is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   CUSTOM DELAY OVERRIDES
+   ======================================== */
+[data-delay="100"] { transition-delay: 100ms !important; }
+[data-delay="150"] { transition-delay: 150ms !important; }
+[data-delay="200"] { transition-delay: 200ms !important; }
+[data-delay="300"] { transition-delay: 300ms !important; }
+[data-delay="400"] { transition-delay: 400ms !important; }
+[data-delay="500"] { transition-delay: 500ms !important; }
+
+/* ========================================
+   PARALLAX (hero & banner backgrounds)
+   ======================================== */
+.parallax-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.parallax-bg {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ========================================
+   HERO ENTRANCE ANIMATIONS
+   ======================================== */
+.hero__eyebrow-anim {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroItemIn 0.7s var(--anim-ease) 0.2s forwards;
+}
+
+.hero__title-anim {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroItemIn 0.8s var(--anim-ease) 0.4s forwards;
+}
+
+.hero__desc-anim {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: heroItemIn 0.7s var(--anim-ease) 0.6s forwards;
+}
+
+.hero__actions-anim {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroItemIn 0.7s var(--anim-ease) 0.8s forwards;
+}
+
+@keyframes heroItemIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   IMAGE HOVER ZOOM (Prestige style)
+   ======================================== */
+.hover-zoom {
+  overflow: hidden;
+}
+
+.hover-zoom img,
+.hover-zoom > div {
+  transition: transform 0.7s var(--anim-ease);
+}
+
+.hover-zoom:hover img,
+.hover-zoom:hover > div {
+  transform: scale(1.06);
+}
+
+/* ========================================
+   PRODUCT CARD — enhanced reveal
+   ======================================== */
+.product-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s var(--anim-ease),
+    box-shadow 0.3s ease;
+}
+
+.product-card.card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   SECTION TITLE LINE — decorative underline
+   ======================================== */
+.title-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.title-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: width 0.8s var(--anim-ease-out);
+}
+
+.title-underline.is-visible::after {
+  width: 100%;
+}
+
+/* ========================================
+   ANNOUNCEMENT BAR — ticker animation
+   ======================================== */
+@keyframes tickerIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.announcement-bar__item.ticker-active {
+  animation: tickerIn 0.4s ease forwards;
+}
+
+/* ========================================
+   TRUST BAR — slide in items
+   ======================================== */
+.trust-bar__item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s var(--anim-ease);
+}
+
+.trust-bar__item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.trust-bar__item:nth-child(1) { transition-delay: 0ms; }
+.trust-bar__item:nth-child(2) { transition-delay: 80ms; }
+.trust-bar__item:nth-child(3) { transition-delay: 160ms; }
+.trust-bar__item:nth-child(4) { transition-delay: 240ms; }
+
+/* ========================================
+   COUNTER ANIMATION
+   ======================================== */
+.counter-value {
+  display: inline-block;
+  transition: transform 0.3s var(--anim-spring);
+}
+
+.counter-value.counting {
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   PAGE TRANSITION (smooth between pages)
+   ======================================== */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-cream);
+  z-index: 9999;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform 0.5s var(--anim-ease-out);
+}
+
+.page-transition-overlay.entering {
+  transform: translateY(0);
+}
+
+.page-transition-overlay.leaving {
+  transform: translateY(-100%);
+  transition: transform 0.4s var(--anim-ease);
+}
+
+/* ========================================
+   NEWSLETTER — float animation
+   ======================================== */
+@keyframes floatGently {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.newsletter-float {
+  animation: floatGently 4s ease-in-out infinite;
+}
+
+/* ========================================
+   CATEGORY CARD — overlay wipe
+   ======================================== */
+.category-card__overlay {
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform 0.4s var(--anim-ease), opacity 0.4s ease;
+}
+
+.category-card:hover .category-card__overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ========================================
+   MAGNETIC BUTTON EFFECT (Dawn 2.0 style)
+   ======================================== */
+.btn-magnetic {
+  transition: transform 0.3s var(--anim-spring), box-shadow 0.3s ease;
+}
+
+/* ========================================
+   SKELETON LOADING (before products load)
+   ======================================== */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--color-beige) 25%,
+    var(--color-border) 50%,
+    var(--color-beige) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ========================================
+   SCROLL PROGRESS BAR
+   ======================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+  z-index: 10000;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* ========================================
+   SMOOTH SCROLL INDICATOR (hero)
+   ======================================== */
+@keyframes scrollBounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40%  { transform: translateY(-8px); }
+  60%  { transform: translateY(-4px); }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+  animation: scrollBounce 2s ease infinite 1.5s;
+}
+
+.scroll-indicator__line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--color-gold), transparent);
+}
+
+.scroll-indicator__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+/* ========================================
+   REDUCE MOTION (accessibility)
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-animate],
+  [data-stagger] > *,
+  .product-card,
+  .trust-bar__item {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

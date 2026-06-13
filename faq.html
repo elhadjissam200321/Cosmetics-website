@@ -7,7 +7,7 @@
   <meta name="description" content="Find answers to frequently asked questions about orders, shipping, products and returns at Zinée Cosmetics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
@@ -30,8 +30,11 @@
     .faq-search input { flex:1; border:none; outline:none; font-size:15px; color:var(--color-dark); font-family:var(--font-body); background:none; }
     .faq-search i { color:var(--color-text-light); font-size:16px; }
   </style>
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
+<div class="scroll-progress" role="progressbar" aria-label="Reading progress"></div>
+<div class="page-transition-overlay"></div>
 
 <div class="announcement-bar" id="announcementBar">
   <div class="announcement-bar__slides">
@@ -213,5 +216,6 @@ function searchFaq(query) {
   });
 }
 </script>
+<script src="js/animations.js"></script>
 </body>
 </html>

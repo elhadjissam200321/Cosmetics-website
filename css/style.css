@@ -18,8 +18,9 @@
   --color-success: #6aab8e;
   --color-error: #c97070;
 
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: 'Jost', sans-serif;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.10);
