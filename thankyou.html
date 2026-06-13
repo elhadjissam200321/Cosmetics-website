@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Zinée Cosmetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--color-cream); }
+    .ty-header { background: var(--color-white); border-bottom: 1px solid var(--color-border); }
+    .ty-header__inner { display: flex; align-items: center; justify-content: center; height: 70px; }
+    .ty-logo { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: var(--color-black); }
+    .ty-logo span { color: var(--color-gold); }
+    .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+    .confetti-piece { position: absolute; width: 10px; height: 10px; border-radius: 2px; animation: confettiFall linear infinite; }
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+    .ty-hero { text-align: center; padding: 60px 24px 40px; }
+    .ty-checkmark { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, var(--color-success), #4a9e74); display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; animation: popIn .5s cubic-bezier(.18,.89,.32,1.28); }
+    @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .ty-checkmark i { font-size: 40px; color: #fff; }
+    .ty-title { font-family: var(--font-heading); font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--color-black); margin-bottom: 12px; }
+    .ty-subtitle { font-size: 16px; color: var(--color-text-light); line-height: 1.7; max-width: 480px; margin: 0 auto 8px; }
+    .ty-order-num { display: inline-block; background: var(--color-beige); border: 1px solid var(--color-border); border-radius: 999px; padding: 8px 24px; font-size: 14px; font-weight: 600; color: var(--color-black); margin-top: 12px; }
+    .ty-grid { display: grid; grid-template-columns: 1fr 360px; gap: 28px; max-width: 960px; margin: 0 auto; padding: 0 24px 80px; align-items: start; }
+    .ty-card { background: var(--color-white); border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+    .ty-card__title { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--color-black); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .ty-card__title i { color: var(--color-gold); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item { display: flex; gap: 16px; }
+    .timeline-item__line { display: flex; flex-direction: column; align-items: center; }
+    .timeline-item__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--color-gold); flex-shrink: 0; margin-top: 2px; }
+    .timeline-item__connector { width: 2px; flex: 1; background: var(--color-border); margin: 4px 0; min-height: 32px; }
+    .timeline-item:last-child .timeline-item__connector { display: none; }
+    .timeline-item__dot.pending { background: var(--color-border); }
+    .timeline-item__content { padding-bottom: 24px; }
+    .timeline-item__title { font-size: 14px; font-weight: 600; color: var(--color-black); }
+    .timeline-item__desc { font-size: 12px; color: var(--color-text-light); margin-top: 3px; line-height: 1.6; }
+    .timeline-item__time { font-size: 11px; color: var(--color-gold); font-weight: 600; margin-top: 3px; }
+    .order-item { display: flex; gap: 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+    .order-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .order-item__img { width: 56px; height: 56px; border-radius: 8px; background: var(--color-beige); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .share-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .share-btn { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--color-border); cursor: pointer; transition: all .3s; background: var(--color-white); color: var(--color-text); }
+    .share-btn:hover { border-color: var(--color-gold); color: var(--color-gold); }
+    @media(max-width:768px) { .ty-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- Header -->
+<header class="ty-header">
+  <div class="container">
+    <div class="ty-header__inner">
+      <a href="index.html" class="ty-logo">Zinée <span>Cosmetics</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="ty-hero">
+  <div class="ty-checkmark"><i class="fas fa-check"></i></div>
+  <h1 class="ty-title">Thank You!</h1>
+  <p class="ty-subtitle">Your order has been confirmed and is being prepared with care. A confirmation has been sent to your email.</p>
+  <div class="ty-order-num">Order <span id="displayOrderNum">ZC-000000</span></div>
+</div>
+
+<!-- Content Grid -->
+<div class="ty-grid">
+  <div>
+    <!-- Order Timeline -->
+    <div class="ty-card">
+      <div class="ty-card__title"><i class="fas fa-clock"></i> Order Status</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-item__line"><div class="timeline-item__dot"></div><div class="timeline-item__connector"></div></div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__title">✅ Order Confirmed</div>
+            <div class="timeline-item__desc">Your order has been received and payment confirmed.</div>
+            <div class="timeline-item__time">Just now</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__line"><div class="timeline-item__dot pending"></div><div class="timeline-item__connector"></div></div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__title" style="color:var(--color-text-light)">📦 Being Prepared</div>
+            <div class="timeline-item__desc">Our team is carefully picking and packing your items.</div>
+            <div class="timeline-item__time">In progress — est. 4–8 hours</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__line"><div class="timeline-item__dot pending"></div><div class="timeline-item__connector"></div></div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__title" style="color:var(--color-text-light)">🚚 Shipped</div>
+            <div class="timeline-item__desc">Your package will be handed to the carrier and you'll receive a tracking number.</div>
+            <div class="timeline-item__time">Expected: within 24 hours</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__line"><div class="timeline-item__dot pending"></div><div class="timeline-item__connector"></div></div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__title" style="color:var(--color-text-light)">🏠 Out for Delivery</div>
+            <div class="timeline-item__desc">Your package is on its way to your door.</div>
+            <div class="timeline-item__time" id="deliveryEst">Expected: 3–5 business days</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__line"><div class="timeline-item__dot pending"></div></div>
+          <div class="timeline-item__content">
+            <div class="timeline-item__title" style="color:var(--color-text-light)">🌹 Delivered!</div>
+            <div class="timeline-item__desc">Enjoy your Zinée products. We'd love to hear what you think!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Items -->
+    <div class="ty-card">
+      <div class="ty-card__title"><i class="fas fa-box"></i> Items Ordered</div>
+      <div id="tyOrderItems">
+        <div style="text-align:center;padding:20px;color:var(--color-text-light);font-size:14px">No items found</div>
+      </div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border)">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--color-text-light);margin-bottom:8px"><span>Subtotal</span><span id="tySubtotal">—</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--color-success);margin-bottom:8px"><span>Shipping</span><span>FREE</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--color-black);padding-top:10px;border-top:1px solid var(--color-border)"><span>Total</span><span id="tyTotal">—</span></div>
+      </div>
+    </div>
+
+    <!-- Share -->
+    <div class="ty-card">
+      <div class="ty-card__title"><i class="fab fa-instagram"></i> Share Your Haul</div>
+      <p style="font-size:13px;color:var(--color-text-light);margin-bottom:16px">Tag us in your unboxing! Use <strong style="color:var(--color-gold)">#ZineeCosmetics</strong> and get featured on our page. 💄</p>
+      <div class="share-btns">
+        <button class="share-btn" onclick="shareOn('instagram')"><i class="fab fa-instagram" style="color:#E1306C"></i> Instagram</button>
+        <button class="share-btn" onclick="shareOn('facebook')"><i class="fab fa-facebook-f" style="color:#1877F2"></i> Facebook</button>
+        <button class="share-btn" onclick="shareOn('tiktok')"><i class="fab fa-tiktok"></i> TikTok</button>
+        <button class="share-btn" onclick="shareOn('whatsapp')"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: What's Next -->
+  <div>
+    <div class="ty-card">
+      <div class="ty-card__title"><i class="fas fa-envelope"></i> Check Your Email</div>
+      <p style="font-size:13px;color:var(--color-text-light);line-height:1.8;margin-bottom:0">A confirmation email with your order details and tracking link will arrive within the next few minutes. Check your spam folder if you don't see it.</p>
+    </div>
+
+    <div class="ty-card">
+      <div class="ty-card__title"><i class="fas fa-gift"></i> Your Reward</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:48px;margin-bottom:12px">🎁</div>
+        <div style="font-family:var(--font-heading);font-size:22px;font-weight:700;color:var(--color-gold)">+<span id="loyaltyPoints">0</span> Points</div>
+        <div style="font-size:12px;color:var(--color-text-light);margin-top:6px;line-height:1.7">Added to your Zinée loyalty account.<br />Keep shopping to earn more rewards!</div>
+      </div>
+      <div style="background:var(--color-beige);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:11px;color:var(--color-text-light)">Your balance after this order</div>
+        <div style="font-family:var(--font-heading);font-size:20px;font-weight:700;color:var(--color-black);margin-top:4px"><span id="totalPoints">0</span> Zinée Points</div>
+      </div>
+    </div>
+
+    <div class="ty-card">
+      <div class="ty-card__title"><i class="fas fa-question-circle"></i> Need Help?</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="returns.html" style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text);padding:12px;border:1px solid var(--color-border);border-radius:8px;transition:all .3s" onmouseover="this.style.borderColor='var(--color-gold)'" onmouseout="this.style.borderColor=''">
+          <i class="fas fa-rotate-left" style="color:var(--color-gold);width:16px"></i> Return or Exchange
+        </a>
+        <a href="contact.html" style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text);padding:12px;border:1px solid var(--color-border);border-radius:8px;transition:all .3s" onmouseover="this.style.borderColor='var(--color-gold)'" onmouseout="this.style.borderColor=''">
+          <i class="fas fa-headset" style="color:var(--color-gold);width:16px"></i> Contact Support
+        </a>
+        <a href="faq.html" style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text);padding:12px;border:1px solid var(--color-border);border-radius:8px;transition:all .3s" onmouseover="this.style.borderColor='var(--color-gold)'" onmouseout="this.style.borderColor=''">
+          <i class="fas fa-circle-question" style="color:var(--color-gold);width:16px"></i> FAQ
+        </a>
+      </div>
+    </div>
+
+    <a href="shop.html" class="btn btn--primary btn--full" style="margin-top:8px">
+      <i class="fas fa-bag-shopping"></i> Continue Shopping
+    </a>
+    <a href="index.html" class="btn btn--outline btn--full" style="margin-top:10px">
+      Back to Home
+    </a>
+  </div>
+</div>
+
+<!-- Recommended Products -->
+<section style="background:var(--color-white);padding:60px 0">
+  <div class="container">
+    <div class="section-header">
+      <div><p class="section-subtitle">Complete Your Routine</p><h2 class="section-title">You Might Also Love</h2></div>
+      <a href="shop.html" class="section-header__view-all">View All →</a>
+    </div>
+    <div class="products-grid" id="recoGrid"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer"><div class="container"><div class="footer__main"><div class="footer__brand"><div class="header__logo-text">Zinée <span>Cosmetics</span></div><p class="footer__tagline">Luxury cosmetics crafted with nature's finest ingredients.</p><div class="footer__social"><a href="#" class="footer__social-link"><i class="fab fa-instagram"></i></a><a href="#" class="footer__social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="footer__social-link"><i class="fab fa-tiktok"></i></a></div></div><div><h4 class="footer__col-title">Shop</h4><ul class="footer__links"><li><a href="shop.html">All Products</a></li><li><a href="shop.html?sale=true">Sale</a></li></ul></div><div><h4 class="footer__col-title">Help</h4><ul class="footer__links"><li><a href="faq.html">FAQ</a></li><li><a href="returns.html">Returns</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4 class="footer__col-title">Contact</h4><div class="footer__contact-item"><i class="fas fa-envelope"></i><span>hello@zineecosmetics.com</span></div></div></div><div class="footer__bottom"><p class="footer__copy">© 2025 Zinée Cosmetics. All rights reserved.</p></div></div></footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Load order data
+  const order = JSON.parse(localStorage.getItem('zinee-last-order') || '{}');
+  if (order.orderNum) document.getElementById('displayOrderNum').textContent = order.orderNum;
+
+  // Render items
+  const itemsEl = document.getElementById('tyOrderItems');
+  if (order.items && order.items.length) {
+    itemsEl.innerHTML = order.items.map(item => `
+      <div class="order-item">
+        <div class="order-item__img">${item.emoji || '🛍'}</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600;color:var(--color-black)">${item.name}</div>
+          <div style="font-size:11px;color:var(--color-text-light)">Qty: ${item.qty}</div>
+        </div>
+        <span style="font-size:13px;font-weight:700;color:var(--color-black)">$${(item.price * item.qty).toFixed(2)}</span>
+      </div>
+    `).join('');
+    const sub = order.items.reduce((s,i) => s + i.price*i.qty, 0);
+    document.getElementById('tySubtotal').textContent = '$' + sub.toFixed(2);
+    document.getElementById('tyTotal').textContent = '$' + (order.total || sub.toFixed(2));
+
+    // Loyalty points (1 per $1)
+    const pts = Math.floor(parseFloat(order.total || sub));
+    document.getElementById('loyaltyPoints').textContent = pts;
+    document.getElementById('totalPoints').textContent = pts;
+  }
+
+  // Recommended products
+  const grid = document.getElementById('recoGrid');
+  const reco = PRODUCTS.filter(p => p.isBestseller).slice(0, 4);
+  grid.innerHTML = reco.map(p => createProductCard(p)).join('');
+  initProductCards();
+
+  // Confetti
+  launchConfetti();
+
+  // Dynamic delivery date
+  const delivery = new Date();
+  delivery.setDate(delivery.getDate() + 5);
+  const opts = { weekday:'long', month:'long', day:'numeric' };
+  document.getElementById('deliveryEst').textContent = 'Expected by ' + delivery.toLocaleDateString('en-US', opts);
+});
+
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#c9a96e','#e8b4b8','#1a1a1a','#f5ede6','#6aab8e','#c25c5c'];
+  for (let i = 0; i < 80; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      width: ${6 + Math.random() * 8}px;
+      height: ${6 + Math.random() * 8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${2 + Math.random() * 3}s;
+      animation-delay: ${Math.random() * 2}s;
+      opacity: ${0.6 + Math.random() * 0.4};
+    `;
+    container.appendChild(el);
+  }
+  setTimeout(() => container.remove(), 5000);
+}
+
+function shareOn(platform) {
+  const msg = 'Just ordered from @ZineeCosmetics! 🌹✨ Natural luxury beauty that actually works. #ZineeCosmetics #NaturalBeauty';
+  const urls = {
+    instagram: 'https://instagram.com',
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=https://zineecosmetics.com&quote=' + encodeURIComponent(msg),
+    tiktok: 'https://tiktok.com',
+    whatsapp: 'https://wa.me/?text=' + encodeURIComponent(msg)
+  };
+  window.open(urls[platform], '_blank');
+  showToast('Opening ' + platform + '...', 'success');
+}
+</script>
+</body>
+</html>

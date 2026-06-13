@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Returns & Refunds — Zinée Cosmetics</title>
+  <meta name="description" content="Learn about our 30-day hassle-free return and refund policy at Zinée Cosmetics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .policy-body h2 { font-family:var(--font-heading); font-size:24px; font-weight:600; color:var(--color-black); margin:40px 0 16px; }
+    .policy-body h3 { font-size:16px; font-weight:600; color:var(--color-black); margin:24px 0 10px; }
+    .policy-body p { font-size:14px; color:var(--color-text-light); line-height:1.9; margin-bottom:16px; }
+    .policy-body ul { margin:0 0 16px 20px; }
+    .policy-body ul li { font-size:14px; color:var(--color-text-light); line-height:1.9; margin-bottom:6px; }
+    .policy-body a { color:var(--color-gold); border-bottom:1px solid var(--color-gold); }
+    .step-card { display:flex; gap:20px; align-items:flex-start; padding:24px; background:var(--color-white); border-radius:12px; margin-bottom:16px; border:1px solid var(--color-border); }
+    .step-num { width:44px; height:44px; border-radius:50%; background:var(--color-gold); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; flex-shrink:0; }
+    .step-content h4 { font-weight:600; color:var(--color-black); margin-bottom:6px; font-size:15px; }
+    .step-content p { font-size:13px; color:var(--color-text-light); line-height:1.7; margin:0; }
+    .highlight-box { background:rgba(201,169,110,0.08); border:1px solid rgba(201,169,110,0.3); border-radius:12px; padding:24px; margin:24px 0; }
+    .highlight-box p { margin:0; font-size:14px; color:var(--color-text); }
+  </style>
+</head>
+<body>
+
+<div class="announcement-bar" id="announcementBar">
+  <div class="announcement-bar__slides"><div class="announcement-bar__item"><i class="fas fa-rotate-left"></i><span>30-Day hassle-free returns</span></div></div>
+  <button class="announcement-bar__close" onclick="document.getElementById('announcementBar').style.display='none'" aria-label="Close"><i class="fas fa-times"></i></button>
+</div>
+
+<header class="header" id="header">
+  <div class="container"><div class="header__inner">
+    <button class="header__mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+    <a href="index.html" class="header__logo"><div class="header__logo-text">Zinée <span>Cosmetics</span></div></a>
+    <nav class="header__nav"><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <div class="header__actions"><button class="header__action-btn" id="searchToggle"><i class="fas fa-search"></i></button><button class="header__action-btn" id="cartToggle"><i class="fas fa-bag-shopping"></i><span class="header__cart-count" id="cartCount">0</span></button></div>
+  </div></div>
+</header>
+<nav class="mobile-nav" id="mobileNav"><button class="mobile-nav__close" id="mobileNavClose"><i class="fas fa-times"></i></button><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-overlay__inner"><form class="search-overlay__form" onsubmit="return false"><i class="fas fa-search" style="font-size:22px;color:var(--color-gold)"></i><input type="text" class="search-overlay__input" placeholder="Search..." id="searchInput" /></form></div><button class="search-overlay__close" id="searchClose"><i class="fas fa-times"></i></button></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Returns &amp; Refunds</span></div>
+    <div class="page-hero__eyebrow">Our Promise</div>
+    <h1 class="page-hero__title">Returns &amp; Refunds</h1>
+    <p class="page-hero__desc">Your satisfaction is our priority. We offer a simple, 30-day return policy — no questions asked.</p>
+  </div>
+</section>
+
+<!-- Quick Promise -->
+<section style="background:var(--color-white);padding:40px 0;border-bottom:1px solid var(--color-border)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center">
+      <div><div style="font-size:36px;margin-bottom:10px">📅</div><div style="font-weight:700;font-size:18px;color:var(--color-black)">30 Days</div><div style="font-size:13px;color:var(--color-text-light)">To return any item</div></div>
+      <div><div style="font-size:36px;margin-bottom:10px">💳</div><div style="font-weight:700;font-size:18px;color:var(--color-black)">Full Refund</div><div style="font-size:13px;color:var(--color-text-light)">To original payment method</div></div>
+      <div><div style="font-size:36px;margin-bottom:10px">🔄</div><div style="font-weight:700;font-size:18px;color:var(--color-black)">Free Exchange</div><div style="font-size:13px;color:var(--color-text-light)">Swap for any product</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--color-cream)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:60px;align-items:start">
+
+      <div class="policy-body">
+
+        <h2>How to Return an Item</h2>
+        <p>Starting a return is easy. Follow these steps and we'll take care of the rest:</p>
+
+        <div class="step-card"><div class="step-num">1</div><div class="step-content"><h4>Contact Us</h4><p>Email <a href="mailto:hello@zineecosmetics.com">hello@zineecosmetics.com</a> with your order number and the reason for your return. You'll hear back within 2 business hours with a Return Merchandise Authorization (RMA) number.</p></div></div>
+
+        <div class="step-card"><div class="step-num">2</div><div class="step-content"><h4>Pack Your Items</h4><p>Place the item(s) securely in their original packaging if possible. Include a printed copy of your order confirmation or write your order number and RMA number on a slip inside the package.</p></div></div>
+
+        <div class="step-card"><div class="step-num">3</div><div class="step-content"><h4>Ship It Back</h4><p>Use our prepaid return label (€3.99, deducted from refund) or your own preferred carrier. Ship to: Zinée Cosmetics Returns, 123 Beauty Boulevard, Paris, France 75001.</p></div></div>
+
+        <div class="step-card"><div class="step-num">4</div><div class="step-content"><h4>Receive Your Refund</h4><p>Once we receive and inspect your return (1–2 business days), your refund will be processed. Funds typically appear in 3–7 business days depending on your bank or payment provider.</p></div></div>
+
+        <h2>Return Conditions</h2>
+        <h3>Eligible for Return</h3>
+        <ul>
+          <li>Items returned within 30 days of delivery</li>
+          <li>Unopened items in original packaging</li>
+          <li>Opened items you are unsatisfied with (satisfaction guarantee)</li>
+          <li>Items received damaged or defective</li>
+          <li>Wrong items received due to our error</li>
+        </ul>
+
+        <h3>Not Eligible for Return</h3>
+        <ul>
+          <li>Items returned after 30 days from delivery</li>
+          <li>Items purchased during final sale events (marked "Final Sale")</li>
+          <li>Gift cards and e-vouchers</li>
+          <li>Items showing signs of misuse or intentional damage</li>
+        </ul>
+
+        <div class="highlight-box">
+          <p><strong>💡 Satisfaction Guarantee:</strong> If a product simply doesn't work for your skin type, we'll still accept it back within 30 days — even if opened. We want you to love every Zinée product you try.</p>
+        </div>
+
+        <h2>Exchanges</h2>
+        <p>Want a different shade, size, or product? We offer free exchanges within 30 days. Simply contact us with your order number and the product you'd like instead. If there's a price difference, we'll charge or refund accordingly.</p>
+
+        <h2>Defective or Damaged Products</h2>
+        <p>If your order arrives damaged or defective, please email us within 7 days of delivery with clear photos of the item and packaging. We will reship a replacement or issue a full refund, including any return shipping costs — at no charge to you.</p>
+
+        <h2>Refund Timeline</h2>
+        <ul>
+          <li><strong>Return received & inspected:</strong> 1–2 business days</li>
+          <li><strong>Refund processed by us:</strong> Same day as inspection</li>
+          <li><strong>Funds appear on your statement:</strong> 3–7 business days (varies by bank)</li>
+          <li><strong>PayPal refunds:</strong> Instant to 1 business day</li>
+          <li><strong>Apple Pay refunds:</strong> 1–3 business days</li>
+        </ul>
+
+        <p style="margin-top:32px;font-size:13px;color:var(--color-text-light)"><em>Last updated: January 1, 2025. This policy applies to all purchases made on zineecosmetics.com.</em></p>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="position:sticky;top:calc(var(--header-height) + 24px)">
+        <div style="background:var(--color-white);border-radius:16px;padding:32px;border:1px solid var(--color-border);margin-bottom:20px">
+          <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--color-black);margin-bottom:20px">Start a Return</h3>
+          <p style="font-size:13px;color:var(--color-text-light);line-height:1.8;margin-bottom:20px">Have your order number ready and contact our team to begin.</p>
+          <a href="contact.html" class="btn btn--primary btn--full btn--sm">Contact Support</a>
+          <div style="margin-top:12px;text-align:center">
+            <a href="mailto:hello@zineecosmetics.com" style="font-size:12px;color:var(--color-gold)">hello@zineecosmetics.com</a>
+          </div>
+        </div>
+        <div style="background:var(--color-beige);border-radius:16px;padding:28px">
+          <h4 style="font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--color-text);margin-bottom:16px">Related Policies</h4>
+          <ul style="display:flex;flex-direction:column;gap:8px">
+            <li><a href="faq.html" style="font-size:13px;color:var(--color-text-light);transition:color .3s" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color=''">→ FAQ</a></li>
+            <li><a href="privacy.html" style="font-size:13px;color:var(--color-text-light);transition:color .3s" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color=''">→ Privacy Policy</a></li>
+            <li><a href="contact.html" style="font-size:13px;color:var(--color-text-light);transition:color .3s" onmouseover="this.style.color='var(--color-gold)'" onmouseout="this.style.color=''">→ Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer__main"><div class="footer__brand"><div class="header__logo-text">Zinée <span>Cosmetics</span></div><p class="footer__tagline">Luxury cosmetics crafted with nature's finest ingredients.</p><div class="footer__social"><a href="#" class="footer__social-link"><i class="fab fa-instagram"></i></a><a href="#" class="footer__social-link"><i class="fab fa-facebook-f"></i></a></div></div><div><h4 class="footer__col-title">Shop</h4><ul class="footer__links"><li><a href="shop.html">All Products</a></li><li><a href="shop.html?sale=true">Sale</a></li></ul></div><div><h4 class="footer__col-title">Help</h4><ul class="footer__links"><li><a href="faq.html">FAQ</a></li><li><a href="returns.html">Returns</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4 class="footer__col-title">Contact</h4><div class="footer__contact-item"><i class="fas fa-envelope"></i><span>hello@zineecosmetics.com</span></div></div></div><div class="footer__bottom"><p class="footer__copy">© 2025 Zinée Cosmetics. All rights reserved.</p><div class="footer__bottom-links"><a href="privacy.html">Privacy Policy</a><a href="returns.html">Returns</a><a href="faq.html">FAQ</a></div></div></div></footer>
+
+<div class="cart-drawer" id="cartDrawer"><div class="cart-drawer__header"><h2 class="cart-drawer__title">Your Cart (<span id="cartItemCount">0</span>)</h2><button class="cart-drawer__close" id="cartClose"><i class="fas fa-times"></i></button></div><div class="cart-drawer__body" id="cartBody"><div class="cart-drawer__empty" id="cartEmpty"><i class="fas fa-bag-shopping"></i><p>Your cart is empty</p><a href="shop.html" class="btn btn--primary btn--sm">Discover Products</a></div><div id="cartItems"></div></div><div class="cart-drawer__footer" id="cartFooter" style="display:none"><div class="cart-drawer__subtotal"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div><div class="cart-drawer__free-shipping" id="freeShippingMsg"></div><div class="cart-drawer__total"><span class="cart-drawer__total-label">Total</span><span class="cart-drawer__total-amount" id="cartTotal">$0.00</span></div><a href="checkout.html" class="btn btn--primary btn--full" style="margin-bottom:10px">Checkout</a></div></div>
+<div class="mobile-overlay" id="cartOverlay"></div>
+<div class="toast-container" id="toastContainer"></div>
+<button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+<script src="js/products.js"></script><script src="js/cart.js"></script><script src="js/main.js"></script>
+</body>
+</html>
