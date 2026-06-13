@@ -390,12 +390,42 @@ function initProductCards() {
         e.stopPropagation();
         wrap.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
         swatch.classList.add('active');
-        const card = swatch.closest('.product-card');
-        const mainImg = card.querySelector('.product-card__img--main');
-        if (mainImg) mainImg.style.background = swatch.style.background;
       });
     });
   });
+
+  // Wishlist state restore
+  const wl = JSON.parse(localStorage.getItem('zinee-wishlist') || '[]');
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    const card = btn.closest('[data-id]');
+    if (card && wl.includes(parseInt(card.dataset.id))) {
+      btn.querySelector('i').className = 'fas fa-heart';
+      btn.classList.add('active');
+    }
+  });
+
+  // Reveal cards — create a fresh IntersectionObserver for newly rendered cards
+  const unrevealed = Array.from(document.querySelectorAll('.product-card:not(.card-visible)'));
+  if (!unrevealed.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    unrevealed.forEach((card, i) => setTimeout(() => card.classList.add('card-visible'), i * 70));
+    return;
+  }
+
+  let staggerIndex = 0;
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = (staggerIndex % 4) * 80; // stagger within each row of 4
+        staggerIndex++;
+        setTimeout(() => entry.target.classList.add('card-visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px 60px 0px' });
+
+  unrevealed.forEach(card => obs.observe(card));
 }
 
 /* ========================================
@@ -595,19 +625,21 @@ document.addEventListener('DOMContentLoaded', renderHomeGrids);
 
     /* Thumbs — show 3 angle crops of the same image */
     var thumbsEl = document.getElementById('qvThumbs');
-    var crops = ['&w=300&h=300&fit=crop&crop=top', '&w=300&h=300&fit=crop&crop=center', '&w=300&h=300&fit=crop&crop=bottom'];
+    var crops = ['top', 'center', 'bottom'];
     var baseImg = product.image.split('?')[0];
     thumbsEl.innerHTML = crops.map(function (c, i) {
-      return '<div class="quick-view__thumb ' + (i === 0 ? 'active' : '') + '" data-src="' + baseImg + '?auto=format' + c + '">'
-        + '<img src="' + baseImg + '?auto=format' + c + '" alt="View ' + (i+1) + '" style="width:100%;height:100%;object-fit:cover" /></div>';
+      var thumbSrc = baseImg + '?auto=format&w=200&h=200&fit=crop&crop=' + c;
+      var fullSrc  = baseImg + '?auto=format&w=800&fit=crop&crop=' + c;
+      return '<div class="quick-view__thumb ' + (i === 0 ? 'active' : '') + '" data-full="' + fullSrc + '">'
+        + '<img src="' + thumbSrc + '" alt="View ' + (i+1) + '" /></div>';
     }).join('');
 
-    /* Thumb click → swap main image */
+    /* Thumb click → swap main image to full-size crop */
     thumbsEl.querySelectorAll('.quick-view__thumb').forEach(function (th) {
       th.addEventListener('click', function () {
         thumbsEl.querySelectorAll('.quick-view__thumb').forEach(function (t) { t.classList.remove('active'); });
         th.classList.add('active');
-        imgEl.querySelector('img').src = th.dataset.src;
+        imgEl.querySelector('img').src = th.dataset.full;
       });
     });
 
